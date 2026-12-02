@@ -1,0 +1,25 @@
+{
+  "python": "3.10.7 (tags/v3.10.7:6cc6b13, Sep  5 2022, 14:08:36) [MSC v.1933 64 bit (AMD64)]",
+  "numpy": "2.2.6",
+  "torch": "2.11.0+cpu",
+  "cases": [
+    {
+      "r": 2,
+      "s": 4,
+      "m": 5,
+      "indices_compared_per_backend": 1024,
+      "exact_t": 1,
+      "archive_hashes_match": true,
+      "rank_profiles_match": true
+    },
+    {
+      "r": 3,
+      "s": 25,
+      "m": 6,
+      "indices_compared_per_backend": 531441,
+      "exact_t": 3,
+      "archive_hashes_match": true,
+      "rank_profiles_match": true
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+q,s,m,generator,n,source_denominator,grid_denominator,distinct_rows,origins,unchanged_sobol_rows,distinct_points_common_with_nx,centered_discrepancy,cd_n,cd_status,exp_mean_integral,exp_mean_exact,exp_mean_abs_error,triangle_integral,triangle_exact,triangle_abs_error
+4,4,5,sobol-same-grid,1024,1073741824,1024,1024,1,1024,1,9.488023619441677e-06,1024,exact,1.6651671005743212,1.6659761812862741,0.0008090807119529586,0.484375,0.5,0.015625
+9,25,6,sobol-same-grid,531441,1073741824,531441,531441,1,1,1,,,not-computed,1.651467909554915,1.6514713939495427,3.4843946277174354e-06,0.4994420829405334,0.5,0.0005579170594666172

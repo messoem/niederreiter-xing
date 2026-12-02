@@ -1,0 +1,362 @@
+{
+  "status": "passed",
+  "execution": "Offline pure Python. Expected values are from static references.",
+  "reference_file": "nx_sage_reference.json",
+  "reference_sha256": "cd80b1af5fe38c7c4144f17f16f04a7ebf621e90353065651ff19499415a17e6",
+  "sources": {
+    "sage_gf4_polynomial": {
+      "kind": "official_sage_doctest",
+      "version": "10.10 reference manual",
+      "url": "https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/finite_field_constructor.html",
+      "location": "Finite-field caching examples, K = GF(4,'a') followed by K.modulus()"
+    },
+    "sage_gf4_iterator": {
+      "kind": "official_sage_doctest",
+      "version": "10.10 reference manual",
+      "url": "https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/element_givaro.html#sage.rings.finite_rings.element_givaro.FiniteField_givaro_iterator",
+      "location": "FiniteField_givaro_iterator, iteration over GF(2^2,'a')"
+    },
+    "sage_gf9_polynomial": {
+      "kind": "official_sage_doctest",
+      "version": "10.10 reference manual",
+      "url": "https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/finite_field_base.html#sage.rings.finite_rings.finite_field_base.FiniteField.polynomial",
+      "location": "FiniteField.polynomial('x') for k.<a> = FiniteField(9)"
+    },
+    "sage_gf9_iterator": {
+      "kind": "published_sage_session_output",
+      "version": "Sage 6.10, Givaro backend, 2016-01-20",
+      "url": "https://cocalc.com/share/download/ba67eb5a05c9d2b1cef290119f921120d4b701d4/lectures/2016-01-20/2016-01-20-part2-finite-fields.pdf#page=4",
+      "location": "Page 4, list(F) and type(F), field constructed by F.<a> = GF(9)"
+    },
+    "sage_hermitian_4": {
+      "kind": "official_sage_doctest",
+      "version": "10.10 reference manual",
+      "url": "https://doc.sagemath.org/html/en/reference/coding/sage/coding/ag_code.html#sage.coding.ag_code.EvaluationAGCode",
+      "location": "EvaluationAGCode class example with G=5*Q, and basis_functions() with G=3*Q. In each example Q is the place at infinity."
+    },
+    "sage_hermitian_9": {
+      "kind": "official_sage_doctest",
+      "version": "10.10 reference manual",
+      "url": "https://doc.sagemath.org/html/en/reference/coding/sage/coding/ag_code_decoders.html",
+      "location": "Opening example: code for G=18*Q-O and all rational places other than Q and O"
+    },
+    "sage_local_gf2": {
+      "kind": "official_sage_doctest",
+      "version": "10.10 reference manual",
+      "url": "https://doc.sagemath.org/html/en/reference/function_fields/sage/rings/function_field/function_field.html#sage.rings.function_field.function_field.FunctionField.completion",
+      "location": "FunctionField.completion, opening example with Y^2+Y+x+1/x, first finite rational place and relative precision 10"
+    },
+    "hermitian_rr": {
+      "kind": "research_paper",
+      "url": "https://doi.org/10.1016/j.jpaa.2004.06.010",
+      "location": "Maharaj, Matthews and Pirsic (2005), Proposition 1.1 and Section 4. One-point monomial basis, tangent identity and choice of evaluation place."
+    },
+    "nx": {
+      "kind": "research_paper",
+      "url": "https://doi.org/10.4064/aa-73-1-87-102",
+      "location": "Xing and Niederreiter (1995), Section 3, pp. 92–93, expansion (7), deletion (8), and Theorem 1"
+    }
+  },
+  "published_outputs": {
+    "gf4_modulus": {
+      "passed": true,
+      "source_ids": [
+        "sage_gf4_polynomial"
+      ],
+      "observed": [
+        1,
+        1,
+        1
+      ]
+    },
+    "gf4_digit_map": {
+      "passed": true,
+      "source_ids": [
+        "sage_gf4_iterator"
+      ],
+      "observed": [
+        0,
+        2,
+        3,
+        1
+      ]
+    },
+    "gf4_3Q_evaluation_matrix": {
+      "passed": true,
+      "source_ids": [
+        "sage_hermitian_4"
+      ],
+      "observed": [
+        [
+          1,
+          0,
+          0,
+          1,
+          2,
+          3,
+          1,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          1,
+          0,
+          3,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          1,
+          2,
+          2,
+          3,
+          3
+        ]
+      ]
+    },
+    "gf4_evaluation_code": {
+      "passed": true,
+      "source_ids": [
+        "sage_hermitian_4"
+      ],
+      "observed": {
+        "length": 8,
+        "dimension": 5
+      }
+    },
+    "gf9_modulus": {
+      "passed": true,
+      "source_ids": [
+        "sage_gf9_polynomial"
+      ],
+      "observed": [
+        2,
+        2,
+        1
+      ]
+    },
+    "gf9_digit_map": {
+      "passed": true,
+      "source_ids": [
+        "sage_gf9_iterator"
+      ],
+      "observed": [
+        0,
+        3,
+        4,
+        7,
+        2,
+        6,
+        8,
+        5,
+        1
+      ]
+    },
+    "gf9_evaluation_code": {
+      "passed": true,
+      "source_ids": [
+        "sage_hermitian_9"
+      ],
+      "observed": {
+        "length": 26,
+        "dimension": 15
+      }
+    },
+    "gf2_completion_x": {
+      "passed": true,
+      "source_ids": [
+        "sage_local_gf2"
+      ],
+      "observed": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    "gf2_completion_y": {
+      "passed": true,
+      "source_ids": [
+        "sage_local_gf2"
+      ],
+      "observed": [
+        -1,
+        0,
+        3,
+        5,
+        7
+      ]
+    }
+  },
+  "derived_checks": {
+    "gf4_inverse_digit_map": {
+      "passed": true,
+      "source_ids": [
+        "sage_gf4_iterator"
+      ],
+      "observed": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "gf4_affine_places": {
+      "passed": true,
+      "source_ids": [
+        "sage_hermitian_4"
+      ],
+      "observed": [
+        [
+          0,
+          0
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          2
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          3,
+          3
+        ]
+      ]
+    },
+    "gf4_origin_y": {
+      "passed": true,
+      "source_ids": [
+        "hermitian_rr"
+      ],
+      "observed": [
+        [
+          3,
+          1
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          24,
+          1
+        ]
+      ]
+    },
+    "gf4_LD_pivots": {
+      "passed": true,
+      "source_ids": [
+        "hermitian_rr"
+      ],
+      "observed": [
+        0,
+        1
+      ]
+    },
+    "gf9_inverse_digit_map": {
+      "passed": true,
+      "source_ids": [
+        "sage_gf9_iterator"
+      ],
+      "observed": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    "gf9_total_places": {
+      "passed": true,
+      "source_ids": [
+        "sage_hermitian_9"
+      ],
+      "observed": 28
+    },
+    "gf9_origin_y": {
+      "passed": true,
+      "source_ids": [
+        "hermitian_rr"
+      ],
+      "observed": [
+        [
+          4,
+          1
+        ],
+        [
+          12,
+          2
+        ],
+        [
+          36,
+          1
+        ]
+      ]
+    },
+    "gf9_LD_pivots": {
+      "passed": true,
+      "source_ids": [
+        "hermitian_rr"
+      ],
+      "observed": [
+        0,
+        1,
+        2,
+        4
+      ]
+    },
+    "gf9_retained_orders": {
+      "passed": true,
+      "source_ids": [
+        "hermitian_rr",
+        "nx"
+      ],
+      "observed": [
+        3,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12
+      ]
+    }
+  }
+}

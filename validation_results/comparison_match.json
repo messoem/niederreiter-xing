@@ -1,0 +1,22 @@
+{
+  "metrics": {
+    "rows": 42,
+    "matched_cells": 750,
+    "excluded_cells": 90
+  },
+  "occupancy": {
+    "rows": 168,
+    "matched_cells": 2688,
+    "excluded_cells": 0
+  },
+  "generators": {
+    "rows": 4,
+    "matched_cells": 56,
+    "excluded_cells": 20
+  },
+  "same_grid": {
+    "rows": 2,
+    "matched_cells": 37,
+    "excluded_cells": 3
+  }
+}

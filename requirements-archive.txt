@@ -1,0 +1,7 @@
+# Reproduction environment for the three backends, diagnostics and figures.
+# The pure Python generator has no third-party dependencies.
+numpy==1.26.4
+scipy==1.13.1
+matplotlib==3.9.4
+torch==2.8.0
+jax[cpu]==0.4.30

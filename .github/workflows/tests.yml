@@ -1,0 +1,31 @@
+name: Tests
+on: [push, pull_request]
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ['3.10', '3.12', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install .
+      - run: python -m unittest discover -s tests -v
+      - run: python validation/verify_nx_rr.py --backends python
+      - run: python validation/verify_nx_sage_references.py --output audit_results/sage_checks.json
+      - run: python examples/basic.py
+  tensor-backends:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.10'
+      - run: python -m pip install '.[validation]'
+      - run: python validation/verify_nx_linear.py
+      - run: python validation/verify_nx_api.py
+      - run: python validation/verify_nx_rr.py
+      - run: python validation/verify_nx_plane.py --backend torch
+      - run: python validation/verify_nx_plane.py --backend jax

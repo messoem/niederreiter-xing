@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "scope": "Published SageMath outputs for arithmetic and algebraic geometry used by Hermitian Niederreiter–Xing constructions. The evaluation-code matrices below have evaluation points as columns. They are auxiliary reference data, not digital generating matrices.",
+  "field_encoding": "Integer c0+p*c1 represents c0+c1*a in the polynomial basis. Modulus coefficients are in ascending order. The integer assigned to a field element by the original script's list(K) digit map is its index in digit_to_element.",
+  "sources": {
+    "sage_gf4_polynomial": {
+      "kind": "official_sage_doctest",
+      "version": "10.10 reference manual",
+      "url": "https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/finite_field_constructor.html",
+      "location": "Finite-field caching examples, K = GF(4,'a') followed by K.modulus()"
+    },
+    "sage_gf4_iterator": {
+      "kind": "official_sage_doctest",
+      "version": "10.10 reference manual",
+      "url": "https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/element_givaro.html#sage.rings.finite_rings.element_givaro.FiniteField_givaro_iterator",
+      "location": "FiniteField_givaro_iterator, iteration over GF(2^2,'a')"
+    },
+    "sage_gf9_polynomial": {
+      "kind": "official_sage_doctest",
+      "version": "10.10 reference manual",
+      "url": "https://doc.sagemath.org/html/en/reference/finite_rings/sage/rings/finite_rings/finite_field_base.html#sage.rings.finite_rings.finite_field_base.FiniteField.polynomial",
+      "location": "FiniteField.polynomial('x') for k.<a> = FiniteField(9)"
+    },
+    "sage_gf9_iterator": {
+      "kind": "published_sage_session_output",
+      "version": "Sage 6.10, Givaro backend, 2016-01-20",
+      "url": "https://cocalc.com/share/download/ba67eb5a05c9d2b1cef290119f921120d4b701d4/lectures/2016-01-20/2016-01-20-part2-finite-fields.pdf#page=4",
+      "location": "Page 4, list(F) and type(F), field constructed by F.<a> = GF(9)"
+    },
+    "sage_hermitian_4": {
+      "kind": "official_sage_doctest",
+      "version": "10.10 reference manual",
+      "url": "https://doc.sagemath.org/html/en/reference/coding/sage/coding/ag_code.html#sage.coding.ag_code.EvaluationAGCode",
+      "location": "EvaluationAGCode class example with G=5*Q, and basis_functions() with G=3*Q. In each example Q is the place at infinity."
+    },
+    "sage_hermitian_9": {
+      "kind": "official_sage_doctest",
+      "version": "10.10 reference manual",
+      "url": "https://doc.sagemath.org/html/en/reference/coding/sage/coding/ag_code_decoders.html",
+      "location": "Opening example: code for G=18*Q-O and all rational places other than Q and O"
+    },
+    "sage_local_gf2": {
+      "kind": "official_sage_doctest",
+      "version": "10.10 reference manual",
+      "url": "https://doc.sagemath.org/html/en/reference/function_fields/sage/rings/function_field/function_field.html#sage.rings.function_field.function_field.FunctionField.completion",
+      "location": "FunctionField.completion, opening example with Y^2+Y+x+1/x, first finite rational place and relative precision 10"
+    },
+    "hermitian_rr": {
+      "kind": "research_paper",
+      "url": "https://doi.org/10.1016/j.jpaa.2004.06.010",
+      "location": "Maharaj, Matthews and Pirsic (2005), Proposition 1.1 and Section 4. One-point monomial basis, tangent identity and choice of evaluation place."
+    },
+    "nx": {
+      "kind": "research_paper",
+      "url": "https://doi.org/10.4064/aa-73-1-87-102",
+      "location": "Xing and Niederreiter (1995), Section 3, pp. 92–93, expansion (7), deletion (8), and Theorem 1"
+    }
+  },
+  "gf4": {
+    "p": 2,
+    "modulus": [1, 1, 1],
+    "modulus_source": "sage_gf4_polynomial",
+    "digit_to_element": [0, 2, 3, 1],
+    "digit_source": "sage_gf4_iterator",
+    "curve": "y^2+y=x^3",
+    "Q": "unique geometric place at infinity",
+    "sage_evaluation_code_5Q": {
+      "source": "sage_hermitian_4",
+      "length": 8,
+      "dimension": 5
+    },
+    "sage_evaluation_code_3Q": {
+      "source": "sage_hermitian_4",
+      "evaluation_order": "C.function_field().places() after removing Q, using the curve model in the cited doctest",
+      "basis_in_order": ["y+a*x+1", "y+x", "(a+1)*x"],
+      "matrix_in_polynomial_encoding": [
+        [1, 0, 0, 1, 2, 3, 1, 0],
+        [0, 1, 0, 1, 1, 0, 3, 2],
+        [0, 0, 1, 1, 2, 2, 3, 3]
+      ],
+      "derived_affine_places_in_column_order": [[0, 0], [0, 1], [2, 2], [2, 3], [3, 2], [3, 3], [1, 2], [1, 3]],
+      "derivation": "In each published column (v0,v1,v2), recover x=v2/(a+1), y=v1-x. These coordinates are inferred, not printed separately in the doctest."
+    }
+  },
+  "gf9": {
+    "p": 3,
+    "modulus": [2, 2, 1],
+    "modulus_source": "sage_gf9_polynomial",
+    "digit_to_element": [0, 3, 4, 7, 2, 6, 8, 5, 1],
+    "digit_source": "sage_gf9_iterator",
+    "curve": "y^3+y=x^4",
+    "Q": "unique geometric place at infinity",
+    "O": [0, 0],
+    "sage_evaluation_code_18Q_minus_O": {
+      "source": "sage_hermitian_9",
+      "evaluation_set": "All rational places except Q and O",
+      "length": 26,
+      "dimension": 15,
+      "derived_total_rational_places": 28,
+      "independent_rank_check": "Evaluate x^i*y^j for 0<=j<3, i>=0, 3i+4j<=18, excluding (i,j)=(0,0), at the 26 evaluation points. Removing the constant imposes vanishing at O. Evaluation is injective since the divisor degree 17 is smaller than the code length."
+    }
+  },
+  "sage_local_gf2": {
+    "source": "sage_local_gf2",
+    "scope": "Additional local-series reference for the generic plane backend on a non-Hermitian curve.",
+    "sage_curve": "y^2+y+x+1/x=0 over GF(2)",
+    "expected_x": {"precision_exclusive": 12, "nonzero_exponents": [2, 3, 4, 5, 7, 8, 9, 10]},
+    "expected_y": {"precision_exclusive": 9, "nonzero_exponents": [-1, 0, 3, 5, 7]},
+    "plane_model_derivation": "In coordinates u=x*y and v=x one has v^3+v+u*v+u^2=0. At (0,0), use u as the parameter. Compare v with Sage's x and u/v with Sage's y. Every listed coefficient is 1."
+  },
+  "derived_local_checks": {
+    "provenance": "Algebraic consequences of the curve equations and the one-point Riemann–Roch basis in hermitian_rr. These coefficients are not transcribed Sage outputs.",
+    "conventions": "D=2*g*Q, local expansion at O=(0,0), uniformizer z=x. Sparse pairs [exponent,coefficient] use the polynomial encoding. Omitted coefficients below the precision are zero.",
+    "gf4": {
+      "precision_exclusive": 26,
+      "y_nonzero": [[3, 1], [6, 1], [12, 1], [24, 1]],
+      "pivots_LD": [0, 1]
+    },
+    "gf9": {
+      "precision_exclusive": 40,
+      "y_nonzero": [[4, 1], [12, 2], [36, 1]],
+      "pivots_LD": [0, 1, 2, 4],
+      "first_nine_nonpivots": [3, 5, 6, 7, 8, 9, 10, 11, 12]
+    }
+  }
+}

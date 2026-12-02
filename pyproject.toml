@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "niederreiter-xing"
+version = "0.1.0"
+description = "Exact finite Niederreiter-Xing digital nets over finite fields"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {file = "LICENSE"}
+authors = [{name = "Arsenii Sychev"}]
+dependencies = []
+keywords = ["quasi-monte-carlo", "finite-fields", "digital-nets", "niederreiter-xing"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.optional-dependencies]
+torch = ["torch>=2.2"]
+jax = ["jax>=0.4.30"]
+validation = ["numpy>=1.26", "scipy>=1.13", "matplotlib>=3.9", "torch>=2.2", "jax>=0.4.30"]
+
+[project.urls]
+Repository = "https://github.com/messoem/niederreiter-xing"
+Issues = "https://github.com/messoem/niederreiter-xing/issues"
+
+[tool.setuptools.packages.find]
+where = ["src"]
